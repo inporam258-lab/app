@@ -284,12 +284,7 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "Backend API - Dashboard Stats"
-    - "Backend API - Employee CRUD"
-    - "Backend API - Product CRUD"
-    - "Backend API - Expense CRUD"
-    - "Backend API - Attendance CRUD"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
