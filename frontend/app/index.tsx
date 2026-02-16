@@ -1,16 +1,44 @@
-import { Text, View, StyleSheet, Image } from "react-native";
-
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+import { useEffect, useState } from 'react';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { Text } from '@rneui/themed';
+import { router } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { initDatabase } from '../utils/database';
 
 export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    initializeApp();
+  }, []);
+
+  const initializeApp = async () => {
+    try {
+      // Initialize SQLite database
+      await initDatabase();
+      
+      // Check if PIN is set
+      const pinCode = await AsyncStorage.getItem('pin_code');
+      
+      // Small delay for splash effect
+      setTimeout(() => {
+        if (pinCode) {
+          router.replace('/(tabs)');
+        } else {
+          router.replace('/pin-setup');
+        }
+      }, 1500);
+    } catch (error) {
+      console.error('Error initializing app:', error);
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
+      <Text h2 style={styles.title}>Employee Manager</Text>
+      <ActivityIndicator size="large" color="#8B5CF6" style={styles.loader} />
+      <Text style={styles.subtitle}>Loading...</Text>
     </View>
   );
 }
@@ -18,13 +46,20 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  title: {
+    color: '#8B5CF6',
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  subtitle: {
+    color: '#6B7280',
+    marginTop: 10,
+  },
+  loader: {
+    marginVertical: 20,
   },
 });
