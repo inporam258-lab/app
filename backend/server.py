@@ -211,7 +211,7 @@ async def delete_attendance(attendance_id: str):
 @api_router.post("/settings")
 async def save_settings(settings: Settings):
     await db.settings.delete_many({})  # Delete existing settings
-    result = await db.settings.insert_one(settings.dict())
+    await db.settings.insert_one(settings.dict())
     return {"message": "Settings saved"}
 
 @api_router.get("/settings")
