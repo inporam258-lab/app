@@ -152,15 +152,18 @@ backend:
 
   - task: "Backend API - Expense CRUD"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Expense tracking endpoints with employee filtering implemented"
+      - working: true
+        agent: "testing"
+        comment: "✅ Expense CRUD API fully tested and working. All operations tested: POST /expenses (create with employee_id, amount, date, reason), GET /expenses (list all with optional employee_id filtering), PUT /expenses/{id} (update), DELETE /expenses/{id} (delete). Employee filtering functionality working correctly."
 
   - task: "Backend API - Attendance CRUD"
     implemented: true
